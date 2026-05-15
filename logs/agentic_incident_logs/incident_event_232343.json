@@ -1,0 +1,115 @@
+{
+    "timestamp": "2026-05-03T20:44:59.360480",
+    "event_id": 232343,
+    "dataset_source": "MURHCAD",
+    "actual_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "agentic_classification": "Normal",
+    "agent_inferred_attack_type": "Malware / Exploitation Attempt",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": false,
+        "risky_user_used": false,
+        "repeated_suspicious_event_used": true
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.020614298218147087,
+            "evidence": "No strong traffic anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.9987924269478569,
+            "evidence": "Behavioral/cloud activity pattern appears normal"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.0,
+            "evidence": "No static IoC or suspicious keyword match",
+            "ioc_matches": []
+        },
+        "aggregator_output": {
+            "final_classification": "Normal",
+            "confidence_score": 0.3398,
+            "risk_score": 43,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "No suspicious evidence detected",
+                "Shared context: repeated suspicious activity from same entity"
+            ],
+            "triggered_rule": "No agents flagged the event",
+            "flagged_agents": [],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.020614298218147087,
+                    "evidence": "No strong traffic anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.9987924269478569,
+                    "evidence": "Behavioral/cloud activity pattern appears normal"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.0,
+                    "evidence": "No static IoC or suspicious keyword match",
+                    "ioc_matches": []
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with malware / exploitation attempt.",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "No suspicious evidence detected",
+            "Shared context: repeated suspicious activity from same entity"
+        ],
+        "attack_type_interpretation": "Malware / Exploitation Attempt"
+    },
+    "decision_agent": {
+        "severity": "Low",
+        "recommended_action": "Log Only / No Action Required",
+        "confidence_used": 0.3398,
+        "risk_score_used": 43,
+        "reason": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with malware / exploitation attempt."
+    },
+    "alert_agent": {
+        "alert_title": "Normal Activity",
+        "alert_text": "\nNormal Activity\nEvent 232343 | Low | Normal\nConfidence: 0.3398 | Risk Score: 43\nAttack Type: Malware / Exploitation Attempt\nReason: Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with malware / exploitation attempt.\nAction: Log Only / No Action Required\n",
+        "severity": "Low",
+        "classification": "Normal",
+        "attack_type": "Malware / Exploitation Attempt"
+    },
+    "simulated_only": true
+}

@@ -1,0 +1,181 @@
+{
+    "timestamp": "2026-05-03T22:42:41.878657",
+    "event_id": 212546,
+    "dataset_source": "MURHCAD",
+    "actual_label": "Attack",
+    "predicted_binary_label": "Attack",
+    "agentic_classification": "Attack",
+    "agent_inferred_attack_type": "Reconnaissance / Scanning",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": true,
+        "risky_user_used": false,
+        "repeated_suspicious_event_used": false
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": true,
+            "decision": "Suspicious",
+            "score": 0.034204447660671766,
+            "evidence": "Traffic/source behavior anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": true,
+            "decision": "Attack",
+            "score": 0.822192922949291,
+            "evidence": "Behavioral/cloud activity pattern matched attack behavior"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.0,
+            "evidence": "No static IoC or suspicious keyword match",
+            "ioc_matches": []
+        },
+        "aggregator_output": {
+            "final_classification": "Attack",
+            "confidence_score": 0.2855,
+            "risk_score": 54,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "Traffic/source behavior anomaly detected",
+                "Behavioral/cloud activity pattern matched attack behavior",
+                "Shared context: source previously associated with attacks"
+            ],
+            "triggered_rule": "Primary ML detector classified event as Attack",
+            "flagged_agents": [
+                "Traffic Analysis Agent",
+                "Behavioral Analyst Agent"
+            ],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": true,
+                    "decision": "Suspicious",
+                    "score": 0.034204447660671766,
+                    "evidence": "Traffic/source behavior anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": true,
+                    "decision": "Attack",
+                    "score": 0.822192922949291,
+                    "evidence": "Behavioral/cloud activity pattern matched attack behavior"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.0,
+                    "evidence": "No static IoC or suspicious keyword match",
+                    "ioc_matches": []
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Attack because Primary ML detector classified event as Attack. The strongest contributing source was Behavioral Analyst Agent. Evidence: Traffic/source behavior anomaly detected; Behavioral/cloud activity pattern matched attack behavior; Shared context: source previously associated with attacks. The inferred attack type suggests behavior consistent with reconnaissance / scanning. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (-0.09534); cat__dstIpInternal_10.1.0.4 (0.07734); cat__protocol_httpd (-0.04583); num__dstPort (-0.04363); cat__eventName_RunInstances (-0.03808).",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference + SHAP feature attribution",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "Traffic/source behavior anomaly detected",
+            "Behavioral/cloud activity pattern matched attack behavior",
+            "Shared context: source previously associated with attacks"
+        ],
+        "attack_type_interpretation": "Reconnaissance / Scanning",
+        "shap_method": "SHAP TreeExplainer",
+        "shap_top_features": [
+            {
+                "feature": "cat__attackType_Cowrie",
+                "shap_value": -0.09534,
+                "impact": 0.09534
+            },
+            {
+                "feature": "cat__dstIpInternal_10.1.0.4",
+                "shap_value": 0.07734,
+                "impact": 0.07734
+            },
+            {
+                "feature": "cat__protocol_httpd",
+                "shap_value": -0.04583,
+                "impact": 0.04583
+            },
+            {
+                "feature": "num__dstPort",
+                "shap_value": -0.04363,
+                "impact": 0.04363
+            },
+            {
+                "feature": "cat__eventName_RunInstances",
+                "shap_value": -0.03808,
+                "impact": 0.03808
+            }
+        ]
+    },
+    "shap_explainer": {
+        "shap_available": true,
+        "method": "SHAP TreeExplainer",
+        "top_features": [
+            {
+                "feature": "cat__attackType_Cowrie",
+                "shap_value": -0.09534,
+                "impact": 0.09534
+            },
+            {
+                "feature": "cat__dstIpInternal_10.1.0.4",
+                "shap_value": 0.07734,
+                "impact": 0.07734
+            },
+            {
+                "feature": "cat__protocol_httpd",
+                "shap_value": -0.04583,
+                "impact": 0.04583
+            },
+            {
+                "feature": "num__dstPort",
+                "shap_value": -0.04363,
+                "impact": 0.04363
+            },
+            {
+                "feature": "cat__eventName_RunInstances",
+                "shap_value": -0.03808,
+                "impact": 0.03808
+            }
+        ],
+        "shap_summary": "Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (-0.09534); cat__dstIpInternal_10.1.0.4 (0.07734); cat__protocol_httpd (-0.04583); num__dstPort (-0.04363); cat__eventName_RunInstances (-0.03808)"
+    },
+    "decision_agent": {
+        "severity": "Low",
+        "recommended_action": "Monitor + Review if Repeated",
+        "confidence_used": 0.2855,
+        "risk_score_used": 54,
+        "flagged_agent_count": 2,
+        "reason": "Flagged as Attack because Primary ML detector classified event as Attack. The strongest contributing source was Behavioral Analyst Agent. Evidence: Traffic/source behavior anomaly detected; Behavioral/cloud activity pattern matched attack behavior; Shared context: source previously associated with attacks. The inferred attack type suggests behavior consistent with reconnaissance / scanning. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (-0.09534); cat__dstIpInternal_10.1.0.4 (0.07734); cat__protocol_httpd (-0.04583); num__dstPort (-0.04363); cat__eventName_RunInstances (-0.03808)."
+    },
+    "alert_agent": {
+        "alert_title": "Potential Intrusion Detected",
+        "alert_text": "\nPotential Intrusion Detected\nEvent 212546 | Low | Attack\nConfidence: 0.2855 | Risk Score: 54\nAttack Type: Reconnaissance / Scanning\nReason: Flagged as Attack because Primary ML detector classified event as Attack. The strongest contributing source was Behavioral Analyst Agent. Evidence: Traffic/source behavior anomaly detected; Behavioral/cloud activity pattern matched attack behavior; Shared context: source previously associated with attacks. The inferred attack type suggests behavior consistent with reconnaissance / scanning. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (-0.09534); cat__dstIpInternal_10.1.0.4 (0.07734); cat__protocol_httpd (-0.04583); num__dstPort (-0.04363); cat__eventName_RunInstances (-0.03808).\nAction: Monitor + Review if Repeated\n",
+        "severity": "Low",
+        "classification": "Attack",
+        "attack_type": "Reconnaissance / Scanning"
+    },
+    "simulated_only": true
+}

@@ -1,0 +1,23 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+
+# datasets
+data/
+*.csv
+
+# models
+models/
+*.pkl
+*.joblib
+
+logs/
+results/
+data/
+models/
+*.csv
+*.json
+*.pkl
+*.joblib

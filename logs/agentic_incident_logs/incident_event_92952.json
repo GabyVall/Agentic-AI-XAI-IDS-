@@ -1,0 +1,176 @@
+{
+    "timestamp": "2026-05-03T22:53:00.332384",
+    "event_id": 92952,
+    "dataset_source": "AWS CloudTrail Public Logs Dataset",
+    "actual_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "agentic_classification": "Normal",
+    "agent_inferred_attack_type": "Privilege Misuse / IAM Abuse",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": false,
+        "risky_user_used": true,
+        "repeated_suspicious_event_used": false
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.026843974725491826,
+            "evidence": "No strong traffic anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.8310030808893251,
+            "evidence": "Behavioral/cloud activity pattern appears normal"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.0,
+            "evidence": "No static IoC or suspicious keyword match",
+            "ioc_matches": []
+        },
+        "aggregator_output": {
+            "final_classification": "Normal",
+            "confidence_score": 0.2859,
+            "risk_score": 38,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "No suspicious evidence detected",
+                "Shared context: user/account previously associated with attacks"
+            ],
+            "triggered_rule": "No agents flagged the event",
+            "flagged_agents": [],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.026843974725491826,
+                    "evidence": "No strong traffic anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.8310030808893251,
+                    "evidence": "Behavioral/cloud activity pattern appears normal"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.0,
+                    "evidence": "No static IoC or suspicious keyword match",
+                    "ioc_matches": []
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with privilege misuse / iam abuse. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorMessage_infrequent_sklearn (0.08003); cat__eventName_RunInstances (0.07616); cat__requestParametersinstanceType_NotApplicable (0.07137); cat__eventSource_ec2.amazonaws.com (0.06846); cat__sourceIPAddress_5.205 (0.05798).",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference + SHAP feature attribution",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "No suspicious evidence detected",
+            "Shared context: user/account previously associated with attacks"
+        ],
+        "attack_type_interpretation": "Privilege Misuse / IAM Abuse",
+        "shap_method": "SHAP TreeExplainer",
+        "shap_top_features": [
+            {
+                "feature": "cat__errorMessage_infrequent_sklearn",
+                "shap_value": 0.08003,
+                "impact": 0.08003
+            },
+            {
+                "feature": "cat__eventName_RunInstances",
+                "shap_value": 0.07616,
+                "impact": 0.07616
+            },
+            {
+                "feature": "cat__requestParametersinstanceType_NotApplicable",
+                "shap_value": 0.07137,
+                "impact": 0.07137
+            },
+            {
+                "feature": "cat__eventSource_ec2.amazonaws.com",
+                "shap_value": 0.06846,
+                "impact": 0.06846
+            },
+            {
+                "feature": "cat__sourceIPAddress_5.205",
+                "shap_value": 0.05798,
+                "impact": 0.05798
+            }
+        ]
+    },
+    "shap_explainer": {
+        "shap_available": true,
+        "method": "SHAP TreeExplainer",
+        "top_features": [
+            {
+                "feature": "cat__errorMessage_infrequent_sklearn",
+                "shap_value": 0.08003,
+                "impact": 0.08003
+            },
+            {
+                "feature": "cat__eventName_RunInstances",
+                "shap_value": 0.07616,
+                "impact": 0.07616
+            },
+            {
+                "feature": "cat__requestParametersinstanceType_NotApplicable",
+                "shap_value": 0.07137,
+                "impact": 0.07137
+            },
+            {
+                "feature": "cat__eventSource_ec2.amazonaws.com",
+                "shap_value": 0.06846,
+                "impact": 0.06846
+            },
+            {
+                "feature": "cat__sourceIPAddress_5.205",
+                "shap_value": 0.05798,
+                "impact": 0.05798
+            }
+        ],
+        "shap_summary": "Top SHAP features influencing the Behavioral Analyst Agent: cat__errorMessage_infrequent_sklearn (0.08003); cat__eventName_RunInstances (0.07616); cat__requestParametersinstanceType_NotApplicable (0.07137); cat__eventSource_ec2.amazonaws.com (0.06846); cat__sourceIPAddress_5.205 (0.05798)"
+    },
+    "decision_agent": {
+        "severity": "Low",
+        "recommended_action": "Log Only / No Action Required",
+        "confidence_used": 0.2859,
+        "risk_score_used": 38,
+        "flagged_agent_count": 0,
+        "reason": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with privilege misuse / iam abuse. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorMessage_infrequent_sklearn (0.08003); cat__eventName_RunInstances (0.07616); cat__requestParametersinstanceType_NotApplicable (0.07137); cat__eventSource_ec2.amazonaws.com (0.06846); cat__sourceIPAddress_5.205 (0.05798)."
+    },
+    "alert_agent": {
+        "alert_title": "Normal Activity",
+        "alert_text": "\nNormal Activity\nEvent 92952 | Low | Normal\nConfidence: 0.2859 | Risk Score: 38\nAttack Type: Privilege Misuse / IAM Abuse\nReason: Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with privilege misuse / iam abuse. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorMessage_infrequent_sklearn (0.08003); cat__eventName_RunInstances (0.07616); cat__requestParametersinstanceType_NotApplicable (0.07137); cat__eventSource_ec2.amazonaws.com (0.06846); cat__sourceIPAddress_5.205 (0.05798).\nAction: Log Only / No Action Required\n",
+        "severity": "Low",
+        "classification": "Normal",
+        "attack_type": "Privilege Misuse / IAM Abuse"
+    },
+    "simulated_only": true
+}

@@ -1,0 +1,22 @@
+{
+    "timestamp": "2026-05-05T18:12:52.773418",
+    "event_id": 46824,
+    "model_name": "Logistic Regression Baseline",
+    "predicted_binary_label": "Normal",
+    "confidence_score": 1.0,
+    "attack_probability": 0.0,
+    "attack_threshold_used": 0.45,
+    "actual_binary_label": "Normal",
+    "correct_or_incorrect_prediction": "Correct",
+    "alert_title": "Baseline Normal Activity",
+    "basic_alert_message": "The baseline ML model classified this event as Normal.",
+    "recommended_basic_action": "No immediate action required.",
+    "alert_text": "\nBaseline Normal Activity\nEvent 46824\nModel: Logistic Regression Baseline\nPrediction: Normal\nConfidence: 1.0\nAttack Probability: 0.0\nThreshold Used: 0.45\nMessage: The baseline ML model classified this event as Normal.\nAction: No immediate action required.\n",
+    "baseline_only": true,
+    "xai_explanation_included": false,
+    "agent_reasoning_included": false,
+    "shared_context_used": false,
+    "risk_score_used": false,
+    "severity_used": false,
+    "simulated_only": true
+}

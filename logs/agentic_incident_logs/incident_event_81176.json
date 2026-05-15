@@ -1,0 +1,176 @@
+{
+    "timestamp": "2026-05-03T22:51:37.064978",
+    "event_id": 81176,
+    "dataset_source": "AWS CloudTrail Public Logs Dataset",
+    "actual_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "agentic_classification": "Normal",
+    "agent_inferred_attack_type": "Brute Force / Unauthorized Access",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": false,
+        "risky_user_used": true,
+        "repeated_suspicious_event_used": false
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.007403832136575361,
+            "evidence": "No strong traffic anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.5081711007967253,
+            "evidence": "Behavioral/cloud activity pattern appears normal"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.0,
+            "evidence": "No static IoC or suspicious keyword match",
+            "ioc_matches": []
+        },
+        "aggregator_output": {
+            "final_classification": "Normal",
+            "confidence_score": 0.1719,
+            "risk_score": 27,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "No suspicious evidence detected",
+                "Shared context: user/account previously associated with attacks"
+            ],
+            "triggered_rule": "No agents flagged the event",
+            "flagged_agents": [],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.007403832136575361,
+                    "evidence": "No strong traffic anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.5081711007967253,
+                    "evidence": "Behavioral/cloud activity pattern appears normal"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.0,
+                    "evidence": "No static IoC or suspicious keyword match",
+                    "ioc_matches": []
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with brute force / unauthorized access. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.08559); cat__errorMessage_infrequent_sklearn (0.05852); cat__eventName_RunInstances (0.05327); cat__errorMessage_NoError (-0.05216); cat__requestParametersinstanceType_NotApplicable (0.04758).",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference + SHAP feature attribution",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "No suspicious evidence detected",
+            "Shared context: user/account previously associated with attacks"
+        ],
+        "attack_type_interpretation": "Brute Force / Unauthorized Access",
+        "shap_method": "SHAP TreeExplainer",
+        "shap_top_features": [
+            {
+                "feature": "cat__errorCode_Client.UnauthorizedOperation",
+                "shap_value": -0.08559,
+                "impact": 0.08559
+            },
+            {
+                "feature": "cat__errorMessage_infrequent_sklearn",
+                "shap_value": 0.05852,
+                "impact": 0.05852
+            },
+            {
+                "feature": "cat__eventName_RunInstances",
+                "shap_value": 0.05327,
+                "impact": 0.05327
+            },
+            {
+                "feature": "cat__errorMessage_NoError",
+                "shap_value": -0.05216,
+                "impact": 0.05216
+            },
+            {
+                "feature": "cat__requestParametersinstanceType_NotApplicable",
+                "shap_value": 0.04758,
+                "impact": 0.04758
+            }
+        ]
+    },
+    "shap_explainer": {
+        "shap_available": true,
+        "method": "SHAP TreeExplainer",
+        "top_features": [
+            {
+                "feature": "cat__errorCode_Client.UnauthorizedOperation",
+                "shap_value": -0.08559,
+                "impact": 0.08559
+            },
+            {
+                "feature": "cat__errorMessage_infrequent_sklearn",
+                "shap_value": 0.05852,
+                "impact": 0.05852
+            },
+            {
+                "feature": "cat__eventName_RunInstances",
+                "shap_value": 0.05327,
+                "impact": 0.05327
+            },
+            {
+                "feature": "cat__errorMessage_NoError",
+                "shap_value": -0.05216,
+                "impact": 0.05216
+            },
+            {
+                "feature": "cat__requestParametersinstanceType_NotApplicable",
+                "shap_value": 0.04758,
+                "impact": 0.04758
+            }
+        ],
+        "shap_summary": "Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.08559); cat__errorMessage_infrequent_sklearn (0.05852); cat__eventName_RunInstances (0.05327); cat__errorMessage_NoError (-0.05216); cat__requestParametersinstanceType_NotApplicable (0.04758)"
+    },
+    "decision_agent": {
+        "severity": "Low",
+        "recommended_action": "Log Only / No Action Required",
+        "confidence_used": 0.1719,
+        "risk_score_used": 27,
+        "flagged_agent_count": 0,
+        "reason": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with brute force / unauthorized access. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.08559); cat__errorMessage_infrequent_sklearn (0.05852); cat__eventName_RunInstances (0.05327); cat__errorMessage_NoError (-0.05216); cat__requestParametersinstanceType_NotApplicable (0.04758)."
+    },
+    "alert_agent": {
+        "alert_title": "Normal Activity",
+        "alert_text": "\nNormal Activity\nEvent 81176 | Low | Normal\nConfidence: 0.1719 | Risk Score: 27\nAttack Type: Brute Force / Unauthorized Access\nReason: Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with brute force / unauthorized access. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.08559); cat__errorMessage_infrequent_sklearn (0.05852); cat__eventName_RunInstances (0.05327); cat__errorMessage_NoError (-0.05216); cat__requestParametersinstanceType_NotApplicable (0.04758).\nAction: Log Only / No Action Required\n",
+        "severity": "Low",
+        "classification": "Normal",
+        "attack_type": "Brute Force / Unauthorized Access"
+    },
+    "simulated_only": true
+}

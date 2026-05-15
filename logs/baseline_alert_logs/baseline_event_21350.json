@@ -1,0 +1,22 @@
+{
+    "timestamp": "2026-05-04T03:51:05.381717",
+    "event_id": 21350,
+    "model_name": "Random Forest Baseline",
+    "predicted_binary_label": "Attack",
+    "confidence_score": 0.9945,
+    "attack_probability": 0.9945,
+    "attack_threshold_used": 0.25,
+    "actual_binary_label": "Attack",
+    "correct_or_incorrect_prediction": "Correct",
+    "alert_title": "Baseline IDS Alert",
+    "basic_alert_message": "The baseline ML model classified this event as Attack.",
+    "recommended_basic_action": "Flag for analyst review.",
+    "alert_text": "\nBaseline IDS Alert\nEvent 21350\nModel: Random Forest Baseline\nPrediction: Attack\nConfidence: 0.9945\nAttack Probability: 0.9945\nMessage: The baseline ML model classified this event as Attack.\nAction: Flag for analyst review.\n",
+    "baseline_only": true,
+    "xai_explanation_included": false,
+    "agent_reasoning_included": false,
+    "shared_context_used": false,
+    "risk_score_used": false,
+    "severity_used": false,
+    "simulated_only": true
+}

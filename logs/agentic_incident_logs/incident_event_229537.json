@@ -1,0 +1,174 @@
+{
+    "timestamp": "2026-05-03T22:45:09.910543",
+    "event_id": 229537,
+    "dataset_source": "MURHCAD",
+    "actual_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "agentic_classification": "Normal",
+    "agent_inferred_attack_type": "Malware / Exploitation Attempt",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": false,
+        "risky_user_used": false,
+        "repeated_suspicious_event_used": false
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.02119383749708631,
+            "evidence": "No strong traffic anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.9987924269478567,
+            "evidence": "Behavioral/cloud activity pattern appears normal"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.0,
+            "evidence": "No static IoC or suspicious keyword match",
+            "ioc_matches": []
+        },
+        "aggregator_output": {
+            "final_classification": "Normal",
+            "confidence_score": 0.34,
+            "risk_score": 33,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "No suspicious evidence detected"
+            ],
+            "triggered_rule": "No agents flagged the event",
+            "flagged_agents": [],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.02119383749708631,
+                    "evidence": "No strong traffic anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.9987924269478567,
+                    "evidence": "Behavioral/cloud activity pattern appears normal"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.0,
+                    "evidence": "No static IoC or suspicious keyword match",
+                    "ioc_matches": []
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with malware / exploitation attempt. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (0.09948); cat__protocol_smbd (0.08858); cat__dstIpInternal_10.1.0.4 (0.06856); cat__attackType_Dionaea (0.05873); num__srcLon (0.05381).",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference + SHAP feature attribution",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "No suspicious evidence detected"
+        ],
+        "attack_type_interpretation": "Malware / Exploitation Attempt",
+        "shap_method": "SHAP TreeExplainer",
+        "shap_top_features": [
+            {
+                "feature": "cat__attackType_Cowrie",
+                "shap_value": 0.09948,
+                "impact": 0.09948
+            },
+            {
+                "feature": "cat__protocol_smbd",
+                "shap_value": 0.08858,
+                "impact": 0.08858
+            },
+            {
+                "feature": "cat__dstIpInternal_10.1.0.4",
+                "shap_value": 0.06856,
+                "impact": 0.06856
+            },
+            {
+                "feature": "cat__attackType_Dionaea",
+                "shap_value": 0.05873,
+                "impact": 0.05873
+            },
+            {
+                "feature": "num__srcLon",
+                "shap_value": 0.05381,
+                "impact": 0.05381
+            }
+        ]
+    },
+    "shap_explainer": {
+        "shap_available": true,
+        "method": "SHAP TreeExplainer",
+        "top_features": [
+            {
+                "feature": "cat__attackType_Cowrie",
+                "shap_value": 0.09948,
+                "impact": 0.09948
+            },
+            {
+                "feature": "cat__protocol_smbd",
+                "shap_value": 0.08858,
+                "impact": 0.08858
+            },
+            {
+                "feature": "cat__dstIpInternal_10.1.0.4",
+                "shap_value": 0.06856,
+                "impact": 0.06856
+            },
+            {
+                "feature": "cat__attackType_Dionaea",
+                "shap_value": 0.05873,
+                "impact": 0.05873
+            },
+            {
+                "feature": "num__srcLon",
+                "shap_value": 0.05381,
+                "impact": 0.05381
+            }
+        ],
+        "shap_summary": "Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (0.09948); cat__protocol_smbd (0.08858); cat__dstIpInternal_10.1.0.4 (0.06856); cat__attackType_Dionaea (0.05873); num__srcLon (0.05381)"
+    },
+    "decision_agent": {
+        "severity": "Low",
+        "recommended_action": "Log Only / No Action Required",
+        "confidence_used": 0.34,
+        "risk_score_used": 33,
+        "flagged_agent_count": 0,
+        "reason": "Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with malware / exploitation attempt. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (0.09948); cat__protocol_smbd (0.08858); cat__dstIpInternal_10.1.0.4 (0.06856); cat__attackType_Dionaea (0.05873); num__srcLon (0.05381)."
+    },
+    "alert_agent": {
+        "alert_title": "Normal Activity",
+        "alert_text": "\nNormal Activity\nEvent 229537 | Low | Normal\nConfidence: 0.34 | Risk Score: 33\nAttack Type: Malware / Exploitation Attempt\nReason: Flagged as Normal because no sub-agent found strong suspicious evidence. The inferred attack type suggests behavior consistent with malware / exploitation attempt. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__attackType_Cowrie (0.09948); cat__protocol_smbd (0.08858); cat__dstIpInternal_10.1.0.4 (0.06856); cat__attackType_Dionaea (0.05873); num__srcLon (0.05381).\nAction: Log Only / No Action Required\n",
+        "severity": "Low",
+        "classification": "Normal",
+        "attack_type": "Malware / Exploitation Attempt"
+    },
+    "simulated_only": true
+}

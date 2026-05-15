@@ -1,0 +1,178 @@
+{
+    "timestamp": "2026-05-03T22:35:42.681487",
+    "event_id": 230646,
+    "dataset_source": "MURHCAD",
+    "actual_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "agentic_classification": "Suspicious",
+    "agent_inferred_attack_type": "Reconnaissance / Scanning",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": false,
+        "risky_user_used": false,
+        "repeated_suspicious_event_used": true
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": true,
+            "decision": "Suspicious",
+            "score": 0.018043336565244372,
+            "evidence": "Traffic/source behavior anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.9543954087033656,
+            "evidence": "Behavioral/cloud activity pattern appears normal"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.0,
+            "evidence": "No static IoC or suspicious keyword match",
+            "ioc_matches": []
+        },
+        "aggregator_output": {
+            "final_classification": "Suspicious",
+            "confidence_score": 0.3241,
+            "risk_score": 48,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "Traffic/source behavior anomaly detected",
+                "Shared context: repeated suspicious activity from same entity"
+            ],
+            "triggered_rule": "Supporting agents detected anomaly",
+            "flagged_agents": [
+                "Traffic Analysis Agent"
+            ],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": true,
+                    "decision": "Suspicious",
+                    "score": 0.018043336565244372,
+                    "evidence": "Traffic/source behavior anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.9543954087033656,
+                    "evidence": "Behavioral/cloud activity pattern appears normal"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.0,
+                    "evidence": "No static IoC or suspicious keyword match",
+                    "ioc_matches": []
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Suspicious because Supporting agents detected anomaly. The strongest contributing source was Behavioral Analyst Agent. Evidence: Traffic/source behavior anomaly detected; Shared context: repeated suspicious activity from same entity. The inferred attack type suggests behavior consistent with reconnaissance / scanning. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__protocol_smbd (0.12816); cat__attackType_Cowrie (0.11179); cat__protocol_ssh (0.07756); cat__attackType_Dionaea (0.0644); cat__srcGeoIp_173.231.185.164 (0.04606).",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference + SHAP feature attribution",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "Traffic/source behavior anomaly detected",
+            "Shared context: repeated suspicious activity from same entity"
+        ],
+        "attack_type_interpretation": "Reconnaissance / Scanning",
+        "shap_method": "SHAP TreeExplainer",
+        "shap_top_features": [
+            {
+                "feature": "cat__protocol_smbd",
+                "shap_value": 0.12816,
+                "impact": 0.12816
+            },
+            {
+                "feature": "cat__attackType_Cowrie",
+                "shap_value": 0.11179,
+                "impact": 0.11179
+            },
+            {
+                "feature": "cat__protocol_ssh",
+                "shap_value": 0.07756,
+                "impact": 0.07756
+            },
+            {
+                "feature": "cat__attackType_Dionaea",
+                "shap_value": 0.0644,
+                "impact": 0.0644
+            },
+            {
+                "feature": "cat__srcGeoIp_173.231.185.164",
+                "shap_value": 0.04606,
+                "impact": 0.04606
+            }
+        ]
+    },
+    "shap_explainer": {
+        "shap_available": true,
+        "method": "SHAP TreeExplainer",
+        "top_features": [
+            {
+                "feature": "cat__protocol_smbd",
+                "shap_value": 0.12816,
+                "impact": 0.12816
+            },
+            {
+                "feature": "cat__attackType_Cowrie",
+                "shap_value": 0.11179,
+                "impact": 0.11179
+            },
+            {
+                "feature": "cat__protocol_ssh",
+                "shap_value": 0.07756,
+                "impact": 0.07756
+            },
+            {
+                "feature": "cat__attackType_Dionaea",
+                "shap_value": 0.0644,
+                "impact": 0.0644
+            },
+            {
+                "feature": "cat__srcGeoIp_173.231.185.164",
+                "shap_value": 0.04606,
+                "impact": 0.04606
+            }
+        ],
+        "shap_summary": "Top SHAP features influencing the Behavioral Analyst Agent: cat__protocol_smbd (0.12816); cat__attackType_Cowrie (0.11179); cat__protocol_ssh (0.07756); cat__attackType_Dionaea (0.0644); cat__srcGeoIp_173.231.185.164 (0.04606)"
+    },
+    "decision_agent": {
+        "severity": "Low",
+        "recommended_action": "Log + Monitor",
+        "confidence_used": 0.3241,
+        "risk_score_used": 48,
+        "flagged_agent_count": 1,
+        "reason": "Flagged as Suspicious because Supporting agents detected anomaly. The strongest contributing source was Behavioral Analyst Agent. Evidence: Traffic/source behavior anomaly detected; Shared context: repeated suspicious activity from same entity. The inferred attack type suggests behavior consistent with reconnaissance / scanning. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__protocol_smbd (0.12816); cat__attackType_Cowrie (0.11179); cat__protocol_ssh (0.07756); cat__attackType_Dionaea (0.0644); cat__srcGeoIp_173.231.185.164 (0.04606)."
+    },
+    "alert_agent": {
+        "alert_title": "Suspicious Activity Detected",
+        "alert_text": "\nSuspicious Activity Detected\nEvent 230646 | Low | Suspicious\nConfidence: 0.3241 | Risk Score: 48\nAttack Type: Reconnaissance / Scanning\nReason: Flagged as Suspicious because Supporting agents detected anomaly. The strongest contributing source was Behavioral Analyst Agent. Evidence: Traffic/source behavior anomaly detected; Shared context: repeated suspicious activity from same entity. The inferred attack type suggests behavior consistent with reconnaissance / scanning. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__protocol_smbd (0.12816); cat__attackType_Cowrie (0.11179); cat__protocol_ssh (0.07756); cat__attackType_Dionaea (0.0644); cat__srcGeoIp_173.231.185.164 (0.04606).\nAction: Log + Monitor\n",
+        "severity": "Low",
+        "classification": "Suspicious",
+        "attack_type": "Reconnaissance / Scanning"
+    },
+    "simulated_only": true
+}

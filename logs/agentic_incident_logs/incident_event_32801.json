@@ -1,0 +1,310 @@
+{
+    "timestamp": "2026-05-04T03:43:21.249292",
+    "event_id": 32801,
+    "dataset_source": "AWS CloudTrail Public Logs Dataset",
+    "actual_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "agentic_classification": "Normal",
+    "agent_inferred_attack_type": "Privilege Misuse / IAM Abuse",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "source_files": {
+            "aws_file": "data/dec12_18features_ready.csv",
+            "murhcad_file": "data/HoneyNetEvents_Clean_ready.csv"
+        },
+        "aws_records_loaded": 194308,
+        "murhcad_records_loaded": 132425,
+        "total_records_loaded": 326733,
+        "dataset_source_metadata_added": true,
+        "offline_only": true,
+        "live_cloud_monitoring": false,
+        "forwarded_to": "Processing Agent"
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "balancing_performed": true,
+        "leakage_columns_removed_from_ml_input": true,
+        "behavioral_frequency_features_added": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "detection_agent": {
+        "agent": "Detection Agent",
+        "role": "Routes offline security events to detection sub-agents",
+        "routing_summary": {
+            "traffic_network_features_routed": true,
+            "behavioral_access_features_routed": true,
+            "rf_attack_probability_routed": true,
+            "cloud_iam_context_routed": true,
+            "threat_rule_features_routed": true,
+            "cloud_activity_features_supported": true,
+            "offline_dataset_only": true
+        },
+        "resilience_status": {
+            "traffic_analysis_agent_available": true,
+            "behavioral_analyst_agent_available": true,
+            "threat_intelligence_agent_available": true,
+            "continued_with_available_evidence": true
+        },
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "confidence": 0.04467619366294956,
+            "decision": "No traffic anomaly detected",
+            "evidence": [
+                "Isolation Forest did not identify the event as anomalous"
+            ],
+            "feature_focus": [
+                "traffic/network features",
+                "source/destination behavior",
+                "port or protocol behavior when available",
+                "network-adjacent cloud metadata when available"
+            ],
+            "offline_dataset_only": true
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "signal_strength": "normal",
+            "confidence": 0.9400098019070837,
+            "attack_probability": 0.05999019809291612,
+            "cloud_privilege_context": true,
+            "cloud_high_risk_context": false,
+            "decision": "Normal",
+            "evidence": [
+                "Primary ML detector classified the event as Normal"
+            ],
+            "feature_focus": [
+                "user/account behavior",
+                "access behavior",
+                "cloud API activity",
+                "IAM or privilege activity when available",
+                "event metadata",
+                "behavioral frequency features",
+                "cloud/IAM behavior indicators"
+            ],
+            "offline_dataset_only": true
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "confidence": 0.1,
+            "decision": "No strong static threat indicator detected",
+            "evidence": [
+                "Weak cloud/security keywords were observed but not enough to flag the event"
+            ],
+            "matched_indicators": [],
+            "weak_context_indicators": [
+                {
+                    "pattern": "iam",
+                    "description": "IAM-related activity observed",
+                    "strength": "weak_context"
+                },
+                {
+                    "pattern": "user",
+                    "description": "User/account activity observed",
+                    "strength": "weak_context"
+                },
+                {
+                    "pattern": "ec2",
+                    "description": "EC2 activity observed",
+                    "strength": "weak_context"
+                }
+            ],
+            "strong_indicator_count": 0,
+            "cloud_action_indicator_count": 0,
+            "suspicious_combo_used": false,
+            "feature_focus": [
+                "IoC-style keyword indicators",
+                "rule-based suspicious patterns",
+                "unauthorized access indicators",
+                "failed or denied access indicators",
+                "privilege and IAM indicators only when supported by stronger evidence",
+                "destructive action indicators",
+                "reconnaissance or malware-related terms"
+            ],
+            "offline_dataset_only": true
+        },
+        "sent_to": "Detection Aggregator",
+        "offline_dataset_only": true
+    },
+    "detection_aggregator": {
+        "agent": "Detection Aggregator",
+        "final_classification": "Normal",
+        "confidence_score": 0.94,
+        "risk_score": 24,
+        "flagged_agents": [],
+        "flagged_agent_count": 0,
+        "strongest_contributing_agent": "Behavioral Analyst Agent",
+        "triggered_rule": "No detection agent found strong suspicious evidence",
+        "key_evidence": [
+            "No strong suspicious evidence was produced by the detection agents",
+            "Shared context: user/account previously associated with attacks"
+        ],
+        "support_summary": {
+            "traffic_support": false,
+            "behavioral_support": false,
+            "threat_intelligence_support": false,
+            "traffic_only": false,
+            "behavioral_only": false,
+            "threat_only": false,
+            "behavioral_signal_strength": "normal",
+            "behavioral_attack_probability": 0.05999019809291612,
+            "behavioral_cloud_privilege_context": true,
+            "behavioral_cloud_high_risk_context": false,
+            "threat_strong_indicator_count": 0,
+            "threat_cloud_action_count": 0,
+            "threat_suspicious_combo_used": false
+        },
+        "sub_agent_outputs": {
+            "traffic_analysis_agent": {
+                "agent": "Traffic Analysis Agent",
+                "flagged": false,
+                "confidence": 0.04467619366294956,
+                "decision": "No traffic anomaly detected",
+                "evidence": [
+                    "Isolation Forest did not identify the event as anomalous"
+                ],
+                "feature_focus": [
+                    "traffic/network features",
+                    "source/destination behavior",
+                    "port or protocol behavior when available",
+                    "network-adjacent cloud metadata when available"
+                ],
+                "offline_dataset_only": true
+            },
+            "behavioral_analyst_agent": {
+                "agent": "Behavioral Analyst Agent",
+                "flagged": false,
+                "signal_strength": "normal",
+                "confidence": 0.9400098019070837,
+                "attack_probability": 0.05999019809291612,
+                "cloud_privilege_context": true,
+                "cloud_high_risk_context": false,
+                "decision": "Normal",
+                "evidence": [
+                    "Primary ML detector classified the event as Normal"
+                ],
+                "feature_focus": [
+                    "user/account behavior",
+                    "access behavior",
+                    "cloud API activity",
+                    "IAM or privilege activity when available",
+                    "event metadata",
+                    "behavioral frequency features",
+                    "cloud/IAM behavior indicators"
+                ],
+                "offline_dataset_only": true
+            },
+            "threat_intelligence_agent": {
+                "agent": "Threat Intelligence Agent",
+                "flagged": false,
+                "confidence": 0.1,
+                "decision": "No strong static threat indicator detected",
+                "evidence": [
+                    "Weak cloud/security keywords were observed but not enough to flag the event"
+                ],
+                "matched_indicators": [],
+                "weak_context_indicators": [
+                    {
+                        "pattern": "iam",
+                        "description": "IAM-related activity observed",
+                        "strength": "weak_context"
+                    },
+                    {
+                        "pattern": "user",
+                        "description": "User/account activity observed",
+                        "strength": "weak_context"
+                    },
+                    {
+                        "pattern": "ec2",
+                        "description": "EC2 activity observed",
+                        "strength": "weak_context"
+                    }
+                ],
+                "strong_indicator_count": 0,
+                "cloud_action_indicator_count": 0,
+                "suspicious_combo_used": false,
+                "feature_focus": [
+                    "IoC-style keyword indicators",
+                    "rule-based suspicious patterns",
+                    "unauthorized access indicators",
+                    "failed or denied access indicators",
+                    "privilege and IAM indicators only when supported by stronger evidence",
+                    "destructive action indicators",
+                    "reconnaissance or malware-related terms"
+                ],
+                "offline_dataset_only": true
+            }
+        },
+        "classification_options": [
+            "Normal",
+            "Suspicious",
+            "Attack"
+        ],
+        "sent_to": "Shared Context Layer / Explanation Agent",
+        "offline_dataset_only": true
+    },
+    "shared_context_layer": {
+        "context_used": {
+            "known_suspicious_source_used": false,
+            "risky_user_used": true,
+            "repeated_suspicious_event_used": false
+        },
+        "context_source": "training metadata only",
+        "live_memory": false
+    },
+    "explanation_agent": {
+        "agent": "Explanation Agent",
+        "explanation_summary": "The event was classified as Normal because no sub-agent found strong suspicious evidence. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: user/account previously associated with attacks. This supports the inferred attack type: Privilege Misuse / IAM Abuse.",
+        "method_used": "Merged agent reasoning + rule trace + evidence + attack-type inference + SHAP feature attribution when available",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "No strong suspicious evidence was produced by the detection agents",
+            "Shared context: user/account previously associated with attacks"
+        ],
+        "attack_type_interpretation": "Privilege Misuse / IAM Abuse",
+        "shap_method": "SHAP not generated for this event",
+        "shap_top_features": []
+    },
+    "decision_agent": {
+        "agent": "Decision Agent",
+        "severity": "Low",
+        "recommended_action": "Log Only / No Action Required",
+        "classification_used": "Normal",
+        "confidence_used": 0.94,
+        "risk_score_used": 24,
+        "flagged_agent_count": 0,
+        "flagged_agents_used": [],
+        "multi_agent_support": false,
+        "behavioral_support": false,
+        "traffic_support": false,
+        "threat_intelligence_support": false,
+        "decision_rationale": "Severity set to Low because the event was classified as Normal with risk score 24, confidence 0.94, and 0 flagged detection agent(s).",
+        "reason": "The event was classified as Normal because no sub-agent found strong suspicious evidence. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: user/account previously associated with attacks. This supports the inferred attack type: Privilege Misuse / IAM Abuse.",
+        "simulated_only": true,
+        "live_containment_performed": false
+    },
+    "alert_agent": {
+        "agent": "Alert Agent",
+        "alert_title": "Normal Activity",
+        "alert_text": "\nNormal Activity\nEvent 32801 | Low | Normal\nConfidence: 0.94 | Risk Score: 24\nAttack Type: Privilege Misuse / IAM Abuse\nReason: The event was classified as Normal because no sub-agent found strong suspicious evidence. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: user/account previously associated with attacks. This supports the inferred attack type: Privilege Misuse / IAM Abuse.\nAction: Log Only / No Action Required\n",
+        "event_id": 32801,
+        "severity": "Low",
+        "classification": "Normal",
+        "confidence": 0.94,
+        "risk_score": 24,
+        "attack_type": "Privilege Misuse / IAM Abuse",
+        "recommended_action": "Log Only / No Action Required",
+        "explanation_summary": "The event was classified as Normal because no sub-agent found strong suspicious evidence. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: user/account previously associated with attacks. This supports the inferred attack type: Privilege Misuse / IAM Abuse.",
+        "simulated_only": true,
+        "live_notification_sent": false,
+        "live_response_performed": false
+    },
+    "simulated_only": true,
+    "live_cloud_monitoring": false,
+    "live_response_performed": false
+}

@@ -1,0 +1,22 @@
+{
+    "timestamp": "2026-05-05T18:12:51.343359",
+    "event_id": 26297,
+    "model_name": "Logistic Regression Baseline",
+    "predicted_binary_label": "Attack",
+    "confidence_score": 1.0,
+    "attack_probability": 1.0,
+    "attack_threshold_used": 0.45,
+    "actual_binary_label": "Attack",
+    "correct_or_incorrect_prediction": "Correct",
+    "alert_title": "Baseline IDS Alert",
+    "basic_alert_message": "The baseline ML model classified this event as Attack.",
+    "recommended_basic_action": "Flag for analyst review.",
+    "alert_text": "\nBaseline IDS Alert\nEvent 26297\nModel: Logistic Regression Baseline\nPrediction: Attack\nConfidence: 1.0\nAttack Probability: 1.0\nThreshold Used: 0.45\nMessage: The baseline ML model classified this event as Attack.\nAction: Flag for analyst review.\n",
+    "baseline_only": true,
+    "xai_explanation_included": false,
+    "agent_reasoning_included": false,
+    "shared_context_used": false,
+    "risk_score_used": false,
+    "severity_used": false,
+    "simulated_only": true
+}

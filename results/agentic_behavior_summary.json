@@ -1,0 +1,27 @@
+{
+    "agentic_classification_distribution": {
+        "Attack": 3748,
+        "Normal": 3006,
+        "Suspicious": 746
+    },
+    "severity_distribution": {
+        "Low": 3752,
+        "High": 2872,
+        "Critical": 591,
+        "Medium": 285
+    },
+    "strongest_contributing_agent_distribution": {
+        "Behavioral Analyst Agent": 7437,
+        "Traffic Analysis Agent": 59,
+        "Threat Intelligence Agent": 4
+    },
+    "shap_explanations_generated": 500,
+    "false_positive_count": 20,
+    "false_negative_count": 16,
+    "rf_attack_threshold": 0.35,
+    "behavioral_borderline_threshold": 0.35,
+    "cloud_context_threshold": 0.25,
+    "suspicious_to_attack_risk_threshold": 75,
+    "validation_only_tuning": true,
+    "test_set_used_for_threshold_tuning": false
+}

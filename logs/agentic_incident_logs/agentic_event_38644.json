@@ -1,0 +1,338 @@
+{
+    "timestamp": "2026-05-05T23:25:52.279330",
+    "event_id": 38644,
+    "dataset_split": "test",
+    "actual_binary_label": "Normal",
+    "predicted_binary_label": "Normal",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "dataset_source": "MURHCAD",
+        "event_id": 38644,
+        "offline_dataset_only": true
+    },
+    "processing_agent": {
+        "agent": "Processing Agent",
+        "event_id": 38644,
+        "processed_features_available": true,
+        "offline_dataset_only": true
+    },
+    "detection_agent": {
+        "agent": "Detection Agent",
+        "role": "Routes offline security events to detection sub-agents",
+        "routing_summary": {
+            "traffic_network_features_routed": true,
+            "behavioral_access_features_routed": true,
+            "rf_attack_probability_routed": true,
+            "cloud_iam_context_routed": true,
+            "threat_rule_features_routed": true,
+            "cloud_activity_features_supported": true,
+            "offline_dataset_only": true
+        },
+        "resilience_status": {
+            "traffic_analysis_agent_available": true,
+            "behavioral_analyst_agent_available": true,
+            "threat_intelligence_agent_available": true,
+            "continued_with_available_evidence": true
+        },
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "confidence": 0.31874057513475546,
+            "decision": "Normal",
+            "anomaly_detected": false,
+            "anomaly_support_only": true,
+            "evidence": [
+                "Traffic/anomaly analysis did not identify a strong anomaly"
+            ],
+            "feature_focus": [
+                "traffic/network features when available",
+                "source/destination behavior",
+                "network-adjacent cloud metadata",
+                "unusual source behavior",
+                "rare access origin",
+                "abnormal request pattern"
+            ],
+            "limitations": [
+                "No traffic anomaly was detected from the Isolation Forest signal.",
+                "This agent relies on available offline dataset features, not live packet capture."
+            ],
+            "offline_dataset_only": true
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": false,
+            "signal_strength": "normal",
+            "confidence": 0.999319416909112,
+            "attack_probability": 0.0006805830908880725,
+            "borderline_threshold_used": 0.25,
+            "cloud_context_threshold_used": 0.18,
+            "cloud_privilege_context": false,
+            "cloud_high_risk_context": false,
+            "privilege_misuse_context": false,
+            "cloud_privilege_activity_score": 0,
+            "cloud_high_risk_activity_score": 0,
+            "cloud_feature_flags": {
+                "is_iam_event": 0,
+                "is_policy_event": 0,
+                "is_role_event": 0,
+                "is_privilege_event": 0,
+                "is_user_management_event": 0,
+                "is_access_key_event": 0,
+                "is_console_login_event": 0,
+                "is_resource_creation_event": 0,
+                "is_resource_deletion_event": 0,
+                "is_denied_or_failed_event": 0,
+                "is_recon_or_scan_event": 0
+            },
+            "decision": "Normal",
+            "evidence": [
+                "Primary supervised ML detector classified the event as Normal"
+            ],
+            "feature_focus": [
+                "user/account behavior",
+                "access behavior",
+                "cloud API activity",
+                "IAM or privilege activity when available",
+                "event metadata",
+                "behavioral frequency features",
+                "cloud/IAM behavior indicators"
+            ],
+            "offline_dataset_only": true
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": false,
+            "confidence": 0.0,
+            "decision": "No strong static threat indicator detected",
+            "evidence": [
+                "No suspicious keyword or IoC-style pattern matched"
+            ],
+            "matched_indicators": [],
+            "weak_context_indicators": [],
+            "strong_indicator_count": 0,
+            "cloud_action_indicator_count": 0,
+            "suspicious_combo_used": false,
+            "feature_focus": [
+                "IoC-style keyword indicators",
+                "rule-based suspicious patterns",
+                "unauthorized access indicators",
+                "failed or denied access indicators",
+                "privilege and IAM indicators only when supported by stronger evidence",
+                "destructive action indicators",
+                "reconnaissance or malware-related terms"
+            ],
+            "offline_dataset_only": true
+        },
+        "sent_to": "Detection Aggregator",
+        "offline_dataset_only": true
+    },
+    "detection_aggregator": {
+        "agent": "Detection Aggregator",
+        "final_classification": "Normal",
+        "confidence_score": 0.9993,
+        "risk_score": 12,
+        "flagged_agents": [],
+        "flagged_agent_count": 0,
+        "strongest_contributing_agent": "Behavioral Analyst Agent",
+        "triggered_rule": "No detection agent found strong suspicious evidence",
+        "key_evidence": [
+            "No strong suspicious evidence was produced by the detection agents",
+            "Shared context: repeated activity from the same source was observed"
+        ],
+        "support_summary": {
+            "traffic_support": false,
+            "behavioral_support": false,
+            "threat_intelligence_support": false,
+            "traffic_only": false,
+            "behavioral_only": false,
+            "threat_only": false,
+            "flagged_agent_count": 0,
+            "behavioral_signal_strength": "normal",
+            "behavioral_attack_probability": 0.0006805830908880725,
+            "behavioral_cloud_privilege_context": false,
+            "behavioral_cloud_high_risk_context": false,
+            "behavioral_privilege_misuse_context": false,
+            "cloud_privilege_activity_score": 0,
+            "cloud_high_risk_activity_score": 0,
+            "threat_strong_indicator_count": 0,
+            "threat_cloud_action_count": 0,
+            "threat_suspicious_combo_used": false,
+            "attack_risk_threshold": 65,
+            "borderline_attack_risk_threshold": 70,
+            "traffic_risk_weight": 12,
+            "threat_only_risk_cap": 49,
+            "traffic_only_risk_cap": 45
+        },
+        "sub_agent_outputs": {
+            "traffic_analysis_agent": {
+                "agent": "Traffic Analysis Agent",
+                "flagged": false,
+                "confidence": 0.31874057513475546,
+                "decision": "Normal",
+                "anomaly_detected": false,
+                "anomaly_support_only": true,
+                "evidence": [
+                    "Traffic/anomaly analysis did not identify a strong anomaly"
+                ],
+                "feature_focus": [
+                    "traffic/network features when available",
+                    "source/destination behavior",
+                    "network-adjacent cloud metadata",
+                    "unusual source behavior",
+                    "rare access origin",
+                    "abnormal request pattern"
+                ],
+                "limitations": [
+                    "No traffic anomaly was detected from the Isolation Forest signal.",
+                    "This agent relies on available offline dataset features, not live packet capture."
+                ],
+                "offline_dataset_only": true
+            },
+            "behavioral_analyst_agent": {
+                "agent": "Behavioral Analyst Agent",
+                "flagged": false,
+                "signal_strength": "normal",
+                "confidence": 0.999319416909112,
+                "attack_probability": 0.0006805830908880725,
+                "borderline_threshold_used": 0.25,
+                "cloud_context_threshold_used": 0.18,
+                "cloud_privilege_context": false,
+                "cloud_high_risk_context": false,
+                "privilege_misuse_context": false,
+                "cloud_privilege_activity_score": 0,
+                "cloud_high_risk_activity_score": 0,
+                "cloud_feature_flags": {
+                    "is_iam_event": 0,
+                    "is_policy_event": 0,
+                    "is_role_event": 0,
+                    "is_privilege_event": 0,
+                    "is_user_management_event": 0,
+                    "is_access_key_event": 0,
+                    "is_console_login_event": 0,
+                    "is_resource_creation_event": 0,
+                    "is_resource_deletion_event": 0,
+                    "is_denied_or_failed_event": 0,
+                    "is_recon_or_scan_event": 0
+                },
+                "decision": "Normal",
+                "evidence": [
+                    "Primary supervised ML detector classified the event as Normal"
+                ],
+                "feature_focus": [
+                    "user/account behavior",
+                    "access behavior",
+                    "cloud API activity",
+                    "IAM or privilege activity when available",
+                    "event metadata",
+                    "behavioral frequency features",
+                    "cloud/IAM behavior indicators"
+                ],
+                "offline_dataset_only": true
+            },
+            "threat_intelligence_agent": {
+                "agent": "Threat Intelligence Agent",
+                "flagged": false,
+                "confidence": 0.0,
+                "decision": "No strong static threat indicator detected",
+                "evidence": [
+                    "No suspicious keyword or IoC-style pattern matched"
+                ],
+                "matched_indicators": [],
+                "weak_context_indicators": [],
+                "strong_indicator_count": 0,
+                "cloud_action_indicator_count": 0,
+                "suspicious_combo_used": false,
+                "feature_focus": [
+                    "IoC-style keyword indicators",
+                    "rule-based suspicious patterns",
+                    "unauthorized access indicators",
+                    "failed or denied access indicators",
+                    "privilege and IAM indicators only when supported by stronger evidence",
+                    "destructive action indicators",
+                    "reconnaissance or malware-related terms"
+                ],
+                "offline_dataset_only": true
+            }
+        },
+        "classification_options": [
+            "Normal",
+            "Suspicious",
+            "Attack"
+        ],
+        "sent_to": "Shared Context Layer / Explanation Agent",
+        "offline_dataset_only": true,
+        "shared_context_used": true,
+        "shared_context_evidence": [
+            "Shared context: repeated activity from the same source was observed"
+        ],
+        "shared_context_risk_boost": 3
+    },
+    "explanation_agent": {
+        "agent": "Explanation Agent",
+        "final_classification_explained": "Normal",
+        "confidence_score_explained": 0.9993,
+        "risk_score_explained": 12,
+        "inferred_attack_type": "No Attack Type Inferred",
+        "triggered_rule": "No detection agent found strong suspicious evidence",
+        "strongest_contributing_agent": "Behavioral Analyst Agent",
+        "flagged_agents": [],
+        "analyst_reason": "The event was treated as normal because the detection agents did not find enough suspicious evidence to escalate it.",
+        "explanation_summary": "The event was classified as Normal because No detection agent found strong suspicious evidence. The strongest contributing source was the Behavioral Analyst Agent. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: repeated activity from the same source was observed. The model assigned a risk score of 12 and confidence of 0.9993. Flagged agents: no detection agents. This supports the inferred attack type: No Attack Type Inferred. SHAP attribution was not available for this event, so the explanation is based on agent evidence, risk scoring, triggered rules, and cloud/security context.",
+        "key_evidence": [
+            "No strong suspicious evidence was produced by the detection agents",
+            "Shared context: repeated activity from the same source was observed"
+        ],
+        "cloud_context_notes": [],
+        "shap_explanation": {
+            "shap_available": false,
+            "summary": "SHAP explanation was not generated for this event.",
+            "top_features": []
+        },
+        "xai_used": false,
+        "xai_method": "None",
+        "explanation_scope": "agent-evidence explanation",
+        "model_transparency_note": "This explanation combines agent evidence, risk scoring, triggered rules, cloud/IAM context, and SHAP feature attribution when available.",
+        "limitations": [
+            "The explanation is generated from offline dataset records.",
+            "The inferred attack type is based on observable evidence and agent outputs, not live investigation.",
+            "SHAP explanations are generated only for selected alert-style events to control runtime.",
+            "This system does not perform real containment or live cloud response."
+        ],
+        "sent_to": "Decision Agent / Alert Agent",
+        "offline_dataset_only": true,
+        "simulated_only": true
+    },
+    "decision_agent": {
+        "agent": "Decision Agent",
+        "severity": "Low",
+        "recommended_action": "Log Only / No Action Required",
+        "classification_used": "Normal",
+        "confidence_used": 0.9993,
+        "risk_score_used": 12,
+        "flagged_agent_count": 0,
+        "flagged_agents_used": [],
+        "multi_agent_support": false,
+        "behavioral_support": false,
+        "traffic_support": false,
+        "threat_intelligence_support": false,
+        "decision_rationale": "Severity set to Low because the event was classified as Normal with risk score 12, confidence 0.9993, and 0 flagged detection agent(s).",
+        "reason": "The event was classified as Normal because No detection agent found strong suspicious evidence. The strongest contributing source was the Behavioral Analyst Agent. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: repeated activity from the same source was observed. The model assigned a risk score of 12 and confidence of 0.9993. Flagged agents: no detection agents. This supports the inferred attack type: No Attack Type Inferred. SHAP attribution was not available for this event, so the explanation is based on agent evidence, risk scoring, triggered rules, and cloud/security context.",
+        "simulated_only": true,
+        "live_containment_performed": false
+    },
+    "alert_agent": {
+        "agent": "Alert Agent",
+        "alert_title": "Normal Activity",
+        "alert_text": "\nNormal Activity\nEvent 38644 | Low | Normal\nConfidence: 0.9993 | Risk Score: 12\nAttack Type: No Attack Type Inferred\nReason: The event was classified as Normal because No detection agent found strong suspicious evidence. The strongest contributing source was the Behavioral Analyst Agent. Key evidence included No strong suspicious evidence was produced by the detection agents; Shared context: repeated activity from the same source was observed. The model assigned a risk score of 12 and confidence of 0.9993. Flagged agents: no detection agents. This supports the inferred attack type: No Attack Type Inferred. SHAP attribution was not available for this event, so the explanation is based on agent evidence, risk scoring, triggered rules, and cloud/security context.\nAction: Log Only / No Action Required\n",
+        "severity": "Low",
+        "classification": "Normal",
+        "confidence_score": 0.9993,
+        "risk_score": 12,
+        "attack_type": "No Attack Type Inferred",
+        "recommended_action": "Log Only / No Action Required",
+        "simulated_only": true,
+        "offline_dataset_only": true
+    },
+    "simulated_only": true,
+    "offline_dataset_only": true
+}

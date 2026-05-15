@@ -1,0 +1,185 @@
+{
+    "timestamp": "2026-05-03T22:48:31.969907",
+    "event_id": 95601,
+    "dataset_source": "AWS CloudTrail Public Logs Dataset",
+    "actual_label": "Attack",
+    "predicted_binary_label": "Attack",
+    "agentic_classification": "Attack",
+    "agent_inferred_attack_type": "Brute Force / Unauthorized Access",
+    "collection_agent": {
+        "agent": "Collection Agent",
+        "datasets_loaded": [
+            "AWS CloudTrail Public Logs Dataset",
+            "MURHCAD"
+        ],
+        "records_loaded": 326733,
+        "offline_only": true,
+        "live_cloud_monitoring": false
+    },
+    "processing_agent": {
+        "cleaning_performed": true,
+        "missing_values_handled": true,
+        "encoding_and_scaling_used": true,
+        "processed_data_sent_to_detection_agent": true
+    },
+    "shared_context_used": {
+        "known_suspicious_source_used": false,
+        "risky_user_used": true,
+        "repeated_suspicious_event_used": false
+    },
+    "detection_agent": {
+        "traffic_analysis_agent": {
+            "agent": "Traffic Analysis Agent",
+            "flagged": false,
+            "decision": "Normal",
+            "score": 0.01570099624368626,
+            "evidence": "No strong traffic anomaly detected"
+        },
+        "behavioral_analyst_agent": {
+            "agent": "Behavioral Analyst Agent",
+            "flagged": true,
+            "decision": "Attack",
+            "score": 0.7608610558858041,
+            "evidence": "Behavioral/cloud activity pattern matched attack behavior"
+        },
+        "threat_intelligence_agent": {
+            "agent": "Threat Intelligence Agent",
+            "flagged": true,
+            "decision": "Suspicious",
+            "score": 0.6699999999999999,
+            "evidence": "Static suspicious pattern match: denied",
+            "ioc_matches": [
+                "denied"
+            ]
+        },
+        "aggregator_output": {
+            "final_classification": "Attack",
+            "confidence_score": 0.4822,
+            "risk_score": 74,
+            "strongest_contributing_agent": "Behavioral Analyst Agent",
+            "key_evidence": [
+                "Behavioral/cloud activity pattern matched attack behavior",
+                "Static suspicious pattern match: denied",
+                "Shared context: user/account previously associated with attacks"
+            ],
+            "triggered_rule": "Primary ML detector classified event as Attack",
+            "flagged_agents": [
+                "Behavioral Analyst Agent",
+                "Threat Intelligence Agent"
+            ],
+            "agent_outputs": [
+                {
+                    "agent": "Traffic Analysis Agent",
+                    "flagged": false,
+                    "decision": "Normal",
+                    "score": 0.01570099624368626,
+                    "evidence": "No strong traffic anomaly detected"
+                },
+                {
+                    "agent": "Behavioral Analyst Agent",
+                    "flagged": true,
+                    "decision": "Attack",
+                    "score": 0.7608610558858041,
+                    "evidence": "Behavioral/cloud activity pattern matched attack behavior"
+                },
+                {
+                    "agent": "Threat Intelligence Agent",
+                    "flagged": true,
+                    "decision": "Suspicious",
+                    "score": 0.6699999999999999,
+                    "evidence": "Static suspicious pattern match: denied",
+                    "ioc_matches": [
+                        "denied"
+                    ]
+                }
+            ]
+        }
+    },
+    "explanation_agent": {
+        "explanation_summary": "Flagged as Attack because Primary ML detector classified event as Attack. The strongest contributing source was Behavioral Analyst Agent. Evidence: Behavioral/cloud activity pattern matched attack behavior; Static suspicious pattern match: denied; Shared context: user/account previously associated with attacks. The inferred attack type suggests behavior consistent with brute force / unauthorized access. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.12836); cat__errorMessage_NoError (-0.0685); cat__errorMessage_infrequent_sklearn (0.05091); cat__eventSource_config.amazonaws.com (-0.04269); cat__sourceIPAddress_5.205 (0.04268).",
+        "method_used": "Rule trace + sub-agent reasoning + attack-type inference + SHAP feature attribution",
+        "strongest_evidence_source": "Behavioral Analyst Agent",
+        "top_contributing_factors": [
+            "Behavioral/cloud activity pattern matched attack behavior",
+            "Static suspicious pattern match: denied",
+            "Shared context: user/account previously associated with attacks"
+        ],
+        "attack_type_interpretation": "Brute Force / Unauthorized Access",
+        "shap_method": "SHAP TreeExplainer",
+        "shap_top_features": [
+            {
+                "feature": "cat__errorCode_Client.UnauthorizedOperation",
+                "shap_value": -0.12836,
+                "impact": 0.12836
+            },
+            {
+                "feature": "cat__errorMessage_NoError",
+                "shap_value": -0.0685,
+                "impact": 0.0685
+            },
+            {
+                "feature": "cat__errorMessage_infrequent_sklearn",
+                "shap_value": 0.05091,
+                "impact": 0.05091
+            },
+            {
+                "feature": "cat__eventSource_config.amazonaws.com",
+                "shap_value": -0.04269,
+                "impact": 0.04269
+            },
+            {
+                "feature": "cat__sourceIPAddress_5.205",
+                "shap_value": 0.04268,
+                "impact": 0.04268
+            }
+        ]
+    },
+    "shap_explainer": {
+        "shap_available": true,
+        "method": "SHAP TreeExplainer",
+        "top_features": [
+            {
+                "feature": "cat__errorCode_Client.UnauthorizedOperation",
+                "shap_value": -0.12836,
+                "impact": 0.12836
+            },
+            {
+                "feature": "cat__errorMessage_NoError",
+                "shap_value": -0.0685,
+                "impact": 0.0685
+            },
+            {
+                "feature": "cat__errorMessage_infrequent_sklearn",
+                "shap_value": 0.05091,
+                "impact": 0.05091
+            },
+            {
+                "feature": "cat__eventSource_config.amazonaws.com",
+                "shap_value": -0.04269,
+                "impact": 0.04269
+            },
+            {
+                "feature": "cat__sourceIPAddress_5.205",
+                "shap_value": 0.04268,
+                "impact": 0.04268
+            }
+        ],
+        "shap_summary": "Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.12836); cat__errorMessage_NoError (-0.0685); cat__errorMessage_infrequent_sklearn (0.05091); cat__eventSource_config.amazonaws.com (-0.04269); cat__sourceIPAddress_5.205 (0.04268)"
+    },
+    "decision_agent": {
+        "severity": "Medium",
+        "recommended_action": "Analyst Review + Investigate",
+        "confidence_used": 0.4822,
+        "risk_score_used": 74,
+        "flagged_agent_count": 2,
+        "reason": "Flagged as Attack because Primary ML detector classified event as Attack. The strongest contributing source was Behavioral Analyst Agent. Evidence: Behavioral/cloud activity pattern matched attack behavior; Static suspicious pattern match: denied; Shared context: user/account previously associated with attacks. The inferred attack type suggests behavior consistent with brute force / unauthorized access. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.12836); cat__errorMessage_NoError (-0.0685); cat__errorMessage_infrequent_sklearn (0.05091); cat__eventSource_config.amazonaws.com (-0.04269); cat__sourceIPAddress_5.205 (0.04268)."
+    },
+    "alert_agent": {
+        "alert_title": "Potential Intrusion Detected",
+        "alert_text": "\nPotential Intrusion Detected\nEvent 95601 | Medium | Attack\nConfidence: 0.4822 | Risk Score: 74\nAttack Type: Brute Force / Unauthorized Access\nReason: Flagged as Attack because Primary ML detector classified event as Attack. The strongest contributing source was Behavioral Analyst Agent. Evidence: Behavioral/cloud activity pattern matched attack behavior; Static suspicious pattern match: denied; Shared context: user/account previously associated with attacks. The inferred attack type suggests behavior consistent with brute force / unauthorized access. Formal SHAP feature attribution: Top SHAP features influencing the Behavioral Analyst Agent: cat__errorCode_Client.UnauthorizedOperation (-0.12836); cat__errorMessage_NoError (-0.0685); cat__errorMessage_infrequent_sklearn (0.05091); cat__eventSource_config.amazonaws.com (-0.04269); cat__sourceIPAddress_5.205 (0.04268).\nAction: Analyst Review + Investigate\n",
+        "severity": "Medium",
+        "classification": "Attack",
+        "attack_type": "Brute Force / Unauthorized Access"
+    },
+    "simulated_only": true
+}
